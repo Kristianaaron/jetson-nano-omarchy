@@ -19,10 +19,13 @@
 # Archives are downloaded from NVIDIA's SBSA (generic ARMv8) redist at build time, pinned by the
 # SHA-256 in redistrib_12.9.2.json, and never stored in this repository.
 #
+# NVML: the headers and link stub only (cuda_nvml_dev). Tegra has no NVML library; programs such
+# as llama.cpp include nvml.h and load NVML at run time, and go on without it when it is absent.
+#
 # Host compiler: nvcc uses g++-13 (package gcc13) through NVCC_CCBIN.
 pkgname=cuda-nano
 pkgver=12.9.2
-pkgrel=1
+pkgrel=2
 pkgdesc="NVIDIA CUDA 12.9 compiler and runtime for the Jetson Nano (sm_53)"
 arch=(aarch64)
 url="https://developer.nvidia.com/cuda-toolkit"
@@ -39,6 +42,7 @@ _parts=(
   cuda_cuxxfilt/12.9.82
   cuda_nvcc/12.9.86
   cuda_nvdisasm/12.9.88
+  cuda_nvml_dev/12.9.79
   cuda_nvprune/12.9.82
   cuda_nvrtc/12.9.86
   cuda_nvtx/12.9.79
@@ -60,6 +64,7 @@ sha256sums=('3799951de58a7def91b9eed5e164eb01955df7b86fb2d114e5e1f6c606d4d296'
             '2175ef96b523eb8fea5d6ccfd21b70d6afaee623d00dbab70f11e8aa892c2828'
             '0aa1fce92dbae76c059c27eefb9d0ffb58e1291151e44ff7c7f1fc2dd9376c0d'
             '28b2597f0901cfafcd050cba0877c1eb5edcd7ebd8164aea356cec832e636ee3'
+            'e97e668ead7ebc1fb7e93ffe303019660d0119c4e4d0e8ef26ce012bbbea9b34'
             '15e1d6527bf04c162950251940b10b8b8254f68028e2ffc0bfb7ed84bb2e1382'
             'fb2d50c791465f333fc2236d2419170cf7a7886f48dd9b967a10f8233c686029'
             'dae359c2c51f83a5cd402468f481a82aeb6d32d79dc707d3625607e83cf97ceb'
