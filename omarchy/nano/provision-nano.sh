@@ -16,6 +16,7 @@ STAGE_DIR=/var/lib/jetson-nano
 LOG_FILE=/var/log/jetson-nano-provision.log
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/lib-extlinux.sh"
+source "$SCRIPT_DIR/lib-desktop.sh"
 exec > >(tee -a "$LOG_FILE") 2>&1
 
 install_file() {
@@ -292,6 +293,9 @@ EOF
   # Omarchy's screensaver animates a terminal at 120 fps: more than a CPU core on the Nano while
   # idle. Turn it off with Omarchy's own toggle (the Omarchy menu turns it back on).
   as_user bash -c 'mkdir -p ~/.local/state/omarchy/toggles && touch ~/.local/state/omarchy/toggles/screensaver-off'
+  # Blank the display after 3 minutes idle (hypridle ships with Omarchy). With the screensaver off,
+  # Omarchy's idle lock screen would otherwise stay lit for good, burning in OLED panels.
+  install_idle_blanking "/home/$USER_NAME/.config/hypr" "$USER_NAME" "$FILES_DIR"
   if [[ -f "$looknfeel" ]] && ! grep -q 'use_cpu_buffer' "$looknfeel"; then
     cat >> "$looknfeel" <<'EOF'
 
